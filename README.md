@@ -1,3 +1,19 @@
+<!-- LIANGSHUYUAN:BADGE:START -->
+<div align="center">
+
+[![量枢院](https://img.shields.io/static/v1?label=%E9%87%8F%E6%9E%A2%E9%99%A2&message=Quant+Pivot+Academy&color=0f172a&style=for-the-badge)](https://lsy.quant789.com/)
+[![期次](https://img.shields.io/static/v1?label=%E6%9C%9F%E6%AC%A1&message=%E9%87%8F%E6%9E%A2%E9%99%A2%E5%9B%9B%E6%9C%9F&color=0e6ba8&style=for-the-badge)](https://github.com/quantskills/LiangShuYuan)
+[![成员](https://img.shields.io/static/v1?label=%E9%87%8F%E6%9E%A2%E9%99%A2%E6%88%90%E5%91%98&message=Duzey&color=d97706&style=for-the-badge)](https://lsy.quant789.com/honors)
+
+**🏛️ 量枢院（Quant Pivot Academy）共创成果** · **量枢院四期（2026年11月）** · 编号 `LSY04-E18` · 作者：**Duzey**
+
+量枢院是 PandaAI 生态中的 AI 量化研究共建社区 · [🏛️ 量枢院官网](https://lsy.quant789.com/) · [🏆 公开荣誉榜](https://lsy.quant789.com/honors) · [📚 全部往期成果](https://github.com/quantskills/LiangShuYuan) · [🌐 三平台策略展厅](https://quantskills.github.io/LiangShuYuan/)
+
+</div>
+
+---
+<!-- LIANGSHUYUAN:BADGE:END -->
+
 # 提示词与工作流回归测试
 
 改了一句提示词，回答看起来更顺了，可原来能做的任务还做得对吗？这个工具适合在替换提示词、切换模型或修改工具调用流程前用。让新旧方案做同一批任务，再把运行记录交给它，它会告诉你哪些题做对了、哪些地方变差了，以及有没有足够理由换掉旧方案。

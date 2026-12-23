@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # 提示词与工作流回归测试
 
 改了一句提示词，回答看起来更顺了，可原来能做的任务还做得对吗？这个工具适合在替换提示词、切换模型或修改工具调用流程前用。让新旧方案做同一批任务，再把运行记录交给它，它会告诉你哪些题做对了、哪些地方变差了，以及有没有足够理由换掉旧方案。
@@ -69,3 +71,14 @@ python -m venv .venv
 <a name="历史-evo-验证记录"></a>
 
 [本地任务复现](references/local-file-replay.md) · [EVO 验证记录](references/evo-recovery-20261105.md) · [历史软件复验](references/revalidation-r3.md)
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Caller-supplied JSONL run logs and frozen task-suite definitions (`examples/from-raw/` and `assets/` contain reproducible fixtures).
+- **核心假设**：User-defined rubric checks and repeated sample sizes sufficiently reflect operational quality and variance on the target workflow.
+- **关键参数**：Task-suite rules, minimum repeat count, regression tolerance thresholds, and cost/latency comparison metrics.
+- **适用限制**：Evaluates supplied execution records only; cannot catch regressions outside the frozen task suite or guarantee behavior on unseen edge inputs.
+- **风险边界**：Engineering evaluation utility for AI research workflows; passing local regressions does not certify downstream financial or trading correctness.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Duzey** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。

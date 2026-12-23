@@ -1,10 +1,44 @@
 ---
-name: prompt-workflow-regression
-description: Freeze task suites and prompt or workflow versions, then locally compare repeated run records for quality, variability and cost. Use to detect regressions, verify file-task outputs, or audit supplied platform evidence.
-metadata:
-  platform: local
-  development_status: v7-local-verified
-  organization: https://github.com/quantskills
+name: skill-prompt-workflow-regression
+description: Freeze task suites and prompt or agent workflow versions to compare repeated run records locally for output quality, tool-call validity, variability, latency, and cost regressions. Use when auditing prompt or model upgrades before rollout.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-prompt-workflow-regression
+  repository_url: https://github.com/quantskills/skill-prompt-workflow-regression
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / Duzey
+  catalog:
+    category: "07"
+    subcategory: 07.workflow-audit
+  workflow:
+    primary_stage: evaluation
+    workflow_stages:
+    - evaluation
+    - monitoring
+    - reporting
+  tags:
+  - prompt-engineering
+  - regression-testing
+  - workflow-audit
+  - llm-eval
+  - stability
+  requires: []
+  summary_zh: 冻结任务集与提示词/工作流版本，在本地对比多次运行记录的质量、工具参数正确率、稳定性与成本回归。
+  summary_en: Audits prompt and agent-workflow iterations locally by comparing repeated run records for quality, variability, latency, and cost regressions.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # 提示词与工作流回归测试
@@ -41,3 +75,14 @@ python scripts/regression.py evaluate --suite suite.json --manifest manifest.jso
 首次使用可运行 `python scripts/demo.py --output outputs/demo-01`，只演示合成输入与本地回滚，不调用模型。每次评价使用新输出目录，不覆盖旧证据。
 
 保留集用 `--split holdout`，必要时传入 `--local-state state.json` 演示本地回滚。平台操作见[真实复跑](references/platform-run.md)，旧版平台结果见 [README 的历史记录](README.md#历史-evo-验证记录)。中文 JSON 输出见[平台适配约定](references/zh-json-contract.md)。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Caller-supplied JSONL run logs and frozen task-suite definitions (`examples/from-raw/` and `assets/` contain reproducible fixtures).
+- **核心假设**：User-defined rubric checks and repeated sample sizes sufficiently reflect operational quality and variance on the target workflow.
+- **关键参数**：Task-suite rules, minimum repeat count, regression tolerance thresholds, and cost/latency comparison metrics.
+- **适用限制**：Evaluates supplied execution records only; cannot catch regressions outside the frozen task suite or guarantee behavior on unseen edge inputs.
+- **风险边界**：Engineering evaluation utility for AI research workflows; passing local regressions does not certify downstream financial or trading correctness.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Duzey** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
